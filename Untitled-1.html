@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuredin Wario - Full Stack Developer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    /* Header with background banner */
+    header {
+      background: url("banner.jpg") no-repeat center center/cover;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    header h1 {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    nav {
+      position: relative;
+      z-index: 1;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Hamburger menu button for mobile */
+    .menu-btn {
+      display: none;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -250px; /* hidden by default */
+        width: 250px;
+        height: 100%;
+        background-color: rgba(0,0,0,0.9);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        transition: right 0.3s ease;
+      }
+      .nav-links a {
+        margin: 15px 0;
+        font-size: 20px;
+      }
+      .nav-links.active {
+        right: 0; /* slide in */
+      }
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    /* About Section */
+    #about {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      text-align: left;
+    }
+    #about img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #about p {
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .project:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+      margin: auto;
+    }
+    input, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nuredin Wario - Full Stack Developer</h1>
+
+    <div class="menu-btn" id="menu-btn">&#9776;</div>
+
+    <nav>
+      <div class="nav-links" id="nav-links">
+        <a href="#about" onclick="closeMenu()">About Me</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <img src="nured.jpg" alt="Nuredin Wario">
+    <p>
+      Hi! My name is <strong>Nuredin Wario</strong>. I studied 
+      <strong>Computer Science and Engineering</strong> at 
+      <strong>Adama Science and Technology University</strong>. 
+      I am a passionate <strong>Full Stack Developer</strong> with experience 
+      in both front-end and back-end technologies.
+    </p>
+    <p>
+      I have strong programming skills in 
+      <strong>Python, C++, Java, JavaScript, CSS, and HTML</strong>. 
+      My goal is to use my knowledge and creativity to build efficient, 
+      user-friendly applications that solve real-world problems.
+    </p>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio built with HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="project">
+        <h3>To-Do App</h3>
+        <p>A simple app to manage daily tasks using JavaScript.</p>
+      </div>
+      <div class="project">
+        <h3>Weather App</h3>
+        <p>Fetches real-time weather data using an API.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Nuredin Wario | Built with ❤️ using HTML, CSS & JavaScript</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    // Toggle sliding menu
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    function closeMenu() {
+      navLinks.classList.remove('active');
+    }
+
+    // Form handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let name = document.getElementById('name').value;
+      alert("Thank you, " + name + "! Your message has been received.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
